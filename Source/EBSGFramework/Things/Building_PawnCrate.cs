@@ -4,15 +4,17 @@ using Verse;
 
 namespace EBSGFramework
 {
-    public class Building_PawnCrate : Building_Crate
+    public class Building_PawnCrate : Building_Crate, ISuspendableThingHolder
     {
         private EBSGExtension extension;
 
-        public EBSGExtension Extension => extension ?? (extension = def.GetModExtension<EBSGExtension>());
+        public EBSGExtension Extension => extension ??= def.GetModExtension<EBSGExtension>();
         
         private bool setup;
 
         private Pawn lastDamager; // This is used in case the destroyer doesn't have a job that specifically targets the crate
+        
+        public bool IsContentsSuspended => true;
         
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
