@@ -32,6 +32,6 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5021-unstable" />
-    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.3" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.8" />
   </ItemGroup>
 </Project>
