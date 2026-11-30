@@ -22,21 +22,27 @@ namespace EBSGFramework
                 return cachedIDGExtension;
             }
         }
+        
+        private Hediff_Dependency linkedHediff; 
 
         public Hediff_Dependency LinkedHediff
         {
             get
             {
+                if (linkedHediff?.pawn == pawn)
+                    return linkedHediff;
                 List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-                for (int i = 0; i < hediffs.Count; i++)
+                foreach (var t in hediffs)
                 {
-                    if (hediffs[i] is Hediff_Dependency hediff_Dependency)
+                    if (t is Hediff_Dependency hediff_Dependency)
                     {
-                        if (def.chemical != null) if (hediff_Dependency.chemical == def.chemical) return hediff_Dependency;
-                        if (hediff_Dependency.AssignedLabel == IDGExtension.dependencyLabel) return hediff_Dependency;
+                        if (def.chemical != null && hediff_Dependency.chemical == def.chemical || 
+                            hediff_Dependency.AssignedLabel == IDGExtension.dependencyLabel) 
+                            return linkedHediff = hediff_Dependency;
                     }
                 }
-                return null;
+                AddDependencyHediff();
+                return linkedHediff;
             }
         }
 
@@ -90,6 +96,7 @@ namespace EBSGFramework
                 else hediff_Dependency.LinkedGene = this;
 
                 pawn.health.AddHediff(hediff_Dependency);
+                linkedHediff = hediff_Dependency;
             }
             else
             {
