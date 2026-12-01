@@ -11,6 +11,8 @@ namespace EBSGFramework
         // List of open slots
         public List<ModuleSlot> slots = new List<ModuleSlot>();
 
+        public bool displayAvailability = false;
+
         public HediffCompProperties_Modular()
         {
             compClass = typeof(HediffComp_Modular);

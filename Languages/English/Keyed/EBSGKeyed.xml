@@ -30,6 +30,7 @@
     <EBSG_AbilitySpawnHumanlike>A pawn has been created by {0}, and {1}</EBSG_AbilitySpawnHumanlike>
     <EBSG_BecameAHealthyBaby>became a healthy baby!</EBSG_BecameAHealthyBaby>
     <EBSG_Born>born</EBSG_Born>
+    <EBSG_AvailableSlots>{2} used: {0}/{1}</EBSG_AvailableSlots>
 
     <EBSG_RequireGenes>Target doesn't have genes.</EBSG_RequireGenes>
     <EBSG_RandomGenesGenerated>Random genes successfully generated!</EBSG_RandomGenesGenerated>
@@ -255,7 +256,6 @@
     <AbilityNoCasterTraitOne>Caster must have the trait {0}</AbilityNoCasterTraitOne>
     <AbilityNoCasterTrait>Caster is missing a required trait</AbilityNoCasterTrait>
     <AbilityCasterTraitOne>Caster has the {0} trait</AbilityCasterTraitOne>
-
 
     <AbilityGameNoConditionOne>This map is not currently experiencing a(n) {0}</AbilityGameNoConditionOne>
     <AbilityGameNoCondition>The map must be experiencing certain conditions</AbilityGameNoCondition>

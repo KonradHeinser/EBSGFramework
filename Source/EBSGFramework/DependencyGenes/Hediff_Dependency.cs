@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Verse.AI;
 
@@ -12,7 +13,7 @@ namespace EBSGFramework
         public ChemicalDef chemical;
 
         private Gene_Dependency cachedDependencyGene;
-
+        
         public override string LabelBase => LinkedGene.Label;
 
         public string AssignedLabel => GetLabel();
@@ -87,6 +88,13 @@ namespace EBSGFramework
             base.TickInterval(delta);
             if (LinkedGene == null) 
                 pawn.health.RemoveHediff(this);
+            else if (pawn.Tile == PlanetTile.Invalid && pawn.holdingOwner == null)
+            {
+                // This covers situations where the pawn is on an invalid map tile and not in a transporter.
+                // This mostly covers outposts from VE Outposts, and specific pawns in weird situations
+                Severity = 0;
+                LinkedGene.lastIngestedTick = Find.TickManager.TicksGame;
+            }
         }
 
         public override string TipStringExtra
