@@ -113,14 +113,20 @@ namespace EBSGFramework
             foreach (var slot in Props.slots)
             {
                 var c = 0f;
+                var s = Props.slots.Sum(s => s.capacity);
                 if (moduleHolder.Count > 0)
                     foreach (var module in moduleHolder)
                     {
                         var m = module.TryGetComp<CompUseEffect_HediffModule>();
                         if (m?.Props?.slotIDs?.Contains(slot.slotID) == true)
-                            c += m.Props.requiredCapacity;
+                        {
+                            if (m.Props.requiredCapacity > 0)
+                                c += m.Props.requiredCapacity;
+                            else
+                                s -= m.Props.requiredCapacity;
+                        }
                     }
-                desc.AppendLine("EBSG_AvailableSlots".Translate(Math.Max(c, 0), Props.slots.Sum(s => s.capacity), slot.slotName.CapitalizeFirst()));
+                desc.AppendLine("EBSG_AvailableSlots".Translate(Math.Max(c, 0), s, slot.slotName.CapitalizeFirst()));
             }
             
             return desc.ToString();
