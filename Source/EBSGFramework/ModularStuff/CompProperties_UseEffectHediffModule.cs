@@ -26,6 +26,15 @@ namespace EBSGFramework
         public List<HediffDef> hediffs;
         // Prerequisite properties for the module, with the module only be able to be installed if the pawn fits the criteria. Assign the values in the props as you would normally
         public Prerequisites prerequisites;
+        // The no slot message
+        public string noSlotMessage = "EBSG_NoSlots";
+        
+        public string excludedMessage = null;
+        
+        public string NoSlotMessage(bool excluded = false)
+        {
+            return excluded && excludedMessage != null ? excludedMessage.TranslateOrFormat() : noSlotMessage.TranslateOrFormat();
+        }
 
         public CompProperties_UseEffectHediffModule()
         {

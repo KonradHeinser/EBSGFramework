@@ -11,7 +11,7 @@ namespace EBSGFramework
 
         public bool onlyIfNew = false;
 
-        public float severity = 0.5f;
+        public FloatRange severity = new FloatRange(0.5f);
 
         public int? degree = null; // Used for adding hediffs via traits
 

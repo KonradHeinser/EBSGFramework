@@ -43,7 +43,7 @@
 
     <!--Modular stuff-->
     <EBSG_RejectApply>Cannot apply</EBSG_RejectApply>
-    <EBSG_NoSlots>No valid slots availible.</EBSG_NoSlots>
+    <EBSG_NoSlots>No valid slots available</EBSG_NoSlots>
     <EBSG_EjectModuleFrom>Eject module from</EBSG_EjectModuleFrom>
     <EBSG_Eject>Eject</EBSG_Eject>
     <EBSG_CannotEject>Unable to eject</EBSG_CannotEject>

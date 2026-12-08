@@ -559,8 +559,8 @@ namespace EBSGFramework
                             if (foundParts.NullOrEmpty() || !foundParts.ContainsKey(bodyPartDef))
                                 foundParts.Add(bodyPartDef, 0);
 
-                            if (hediffToParts.onlyIfNew) pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffToParts.hediff, hediffToParts.severity);
-                            else pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffToParts.hediff, hediffToParts.severity, hediffToParts.severity);
+                            if (hediffToParts.onlyIfNew) pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffToParts.hediff, hediffToParts.severity.RandomInRange);
+                            else pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffToParts.hediff, hediffToParts.severity.RandomInRange, hediffToParts.severity.RandomInRange);
                             foundParts[bodyPartDef]++;
                         }
                     }
@@ -570,12 +570,12 @@ namespace EBSGFramework
                         {
                             if (!hediffToParts.onlyIfNew)
                                 if (refresh)
-                                    h.Severity = hediffToParts.severity;
+                                    h.Severity = hediffToParts.severity.RandomInRange;
                                 else
-                                    h.Severity += hediffToParts.severity;
+                                    h.Severity += hediffToParts.severity.RandomInRange;
                         }
                         else
-                            pawn.AddOrAppendHediffs(hediffToParts.severity, 0, hediffToParts.hediff);
+                            pawn.AddOrAppendHediffs(hediffToParts.severity.RandomInRange, 0, hediffToParts.hediff);
                     }
                 }
             }
@@ -601,7 +601,7 @@ namespace EBSGFramework
                             if (foundParts.NullOrEmpty() || !foundParts.ContainsKey(bodyPartDef))
                                 foundParts.Add(bodyPartDef, 0);
 
-                            pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffParts.hediff, hediffParts.severity, hediffParts.severity, hediffParts.onlyIfNew);
+                            pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffParts.hediff, hediffParts.severity.RandomInRange, hediffParts.severity.RandomInRange, hediffParts.onlyIfNew);
                             foundParts[bodyPartDef]++;
                         }
                     }
@@ -612,12 +612,12 @@ namespace EBSGFramework
                             if (hediffParts.onlyIfNew) 
                                 continue;
                             if (refresh)
-                                h.Severity = hediffParts.severity;
+                                h.Severity = hediffParts.severity.RandomInRange;
                             else
-                                h.Severity += hediffParts.severity;
+                                h.Severity += hediffParts.severity.RandomInRange;
                         }
                         else
-                            pawn.AddOrAppendHediffs(hediffParts.severity, 0, hediffParts.hediff);
+                            pawn.AddOrAppendHediffs(hediffParts.severity.RandomInRange, 0, hediffParts.hediff);
                     }
                 }
             }
@@ -1703,7 +1703,7 @@ namespace EBSGFramework
             if (tracker?.GenesListForReading.NullOrEmpty() != false) 
                 return false;
 
-            return geneDefs.NullOrEmpty() || geneDefs.All(tracker.HasActiveGene);
+            return geneDefs?.All(tracker.HasActiveGene) != false;
         }
 
         public static bool PawnHasAllOfGenes(this Pawn pawn, out GeneDef failOn, List<GeneDef> geneDefs = null)

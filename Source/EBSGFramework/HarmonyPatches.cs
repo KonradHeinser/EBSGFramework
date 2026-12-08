@@ -22,9 +22,7 @@ namespace EBSGFramework
         {
             get
             {
-                if (cache == null)
-                    cache = Current.Game?.GetComponent<EBSGCache_Component>();
-
+                cache ??= Current.Game?.GetComponent<EBSGCache_Component>();
                 return cache?.loaded == true ? cache : null;
             }
         }
@@ -1417,7 +1415,7 @@ namespace EBSGFramework
             foreach (var holder in pawn.health.hediffSet.hediffs.Select(h => h.TryGetComp<HediffComp_Modular>()))
             {
                 if (holder == null) continue;
-                var slots = holder.GetOpenSlots(modular);
+                var slots = holder.GetOpenSlots(modular, out _);
                 if (slots.NullOrEmpty()) continue;
                 
                 // Need to make the thing so it can be stored as if it were used naturally

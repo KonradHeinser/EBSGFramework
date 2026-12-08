@@ -40,14 +40,16 @@ namespace EBSGFramework
                 return result;
 
             CompUseEffect_HediffModule parentComp = parent.TryGetComp<CompUseEffect_HediffModule>();
+            bool excluded = false;
 
             if (p.health?.hediffSet?.hediffs.NullOrEmpty() == false)
                 foreach (Hediff h in p.health.hediffSet.hediffs)
                     if (h is HediffWithComps hediff && !hediff.comps.NullOrEmpty())
                         foreach (HediffComp c in hediff.comps)
-                            if (c is HediffComp_Modular comp && !comp.GetOpenSlots(parentComp).NullOrEmpty())
+                            if (c is HediffComp_Modular comp && !comp.GetOpenSlots(parentComp, out excluded).NullOrEmpty())
                                 return true;
-            return "EBSG_RejectApply".Translate() + ": " + "EBSG_NoSlots".Translate();
+            
+            return "EBSG_RejectApply".Translate() + ": " + (parentComp?.Props.NoSlotMessage(excluded) ?? "EBSG_NoSlots".Translate());
         }
 
         public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn pawn)
@@ -108,7 +110,7 @@ namespace EBSGFramework
                         foreach (HediffComp c in  hediff.comps)
                             if (c is HediffComp_Modular comp)
                             {
-                                List<ModuleSlot> slots = comp.GetOpenSlots(parentComp);
+                                List<ModuleSlot> slots = comp.GetOpenSlots(parentComp, out _);
 
                                 if (!slots.NullOrEmpty())
                                     foreach (ModuleSlot slot in slots)
@@ -133,7 +135,7 @@ namespace EBSGFramework
                     }
             }
             if (!foundSlots)
-                yield return new FloatMenuOption("EBSG_NoSlots".Translate(), null);
+                yield return new FloatMenuOption(parentComp?.Props.noSlotMessage ?? "EBSG_NoSlots".Translate(), null);
         }
 
         public virtual void StartModuleJob(Pawn pawn, HediffComp_Modular modular, CompUseEffect_HediffModule parentComp, ModuleSlot slot, bool forced = false)

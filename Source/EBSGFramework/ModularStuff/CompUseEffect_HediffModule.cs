@@ -184,7 +184,7 @@ namespace EBSGFramework
                                 return true;
                             }
             
-            return "EBSG_RejectApply".Translate() + ": " + "EBSG_NoSlots".Translate();
+            return "EBSG_RejectApply".Translate() + ": " + Props.NoSlotMessage();
         }
     }
 }

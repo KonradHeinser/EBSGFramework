@@ -21,14 +21,15 @@ namespace EBSGFramework
 
         public ThingOwner<ThingWithComps> moduleHolder;
 
-        public List<ModuleSlot> GetOpenSlots(CompUseEffect_HediffModule comp)
+        public List<ModuleSlot> GetOpenSlots(CompUseEffect_HediffModule comp, out bool excluded)
         {
-            return GetOpenSlots(comp.Props);
+            return GetOpenSlots(comp.Props, out excluded);
         }
         
-        public List<ModuleSlot> GetOpenSlots(CompProperties_UseEffectHediffModule comp)
+        public List<ModuleSlot> GetOpenSlots(CompProperties_UseEffectHediffModule comp, out bool excluded)
         {
             var validSlots = new List<ModuleSlot>();
+            excluded = false;
 
             if (!Props.slots.NullOrEmpty())
                 foreach (var slot in Props.slots)
@@ -59,6 +60,7 @@ namespace EBSGFramework
                                 !moduleComp.Props.excludeIDs.Intersect(comp.excludeIDs).EnumerableNullOrEmpty())
                             {
                                 invalid = true;
+                                excluded = true;
                                 break;
                             }
                         }

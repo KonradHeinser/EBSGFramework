@@ -96,10 +96,10 @@ namespace EBSGFramework
                                     {
                                         if (hediffToParts.onlyIfNew) continue;
                                         Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffToParts.hediff);
-                                        hediff.Severity += hediffToParts.severity;
+                                        hediff.Severity += hediffToParts.severity.RandomInRange;
                                     }
                                     else
-                                        pawn.AddOrAppendHediffs(hediffToParts.severity, 0, hediffToParts.hediff);
+                                        pawn.AddOrAppendHediffs(hediffToParts.severity.RandomInRange, 0, hediffToParts.hediff);
                                 else
                                 {
                                     foundParts.Clear();
@@ -111,7 +111,7 @@ namespace EBSGFramework
                                             {
                                                 foundParts.Add(bodyPartDef, 0);
                                             }
-                                            pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffToParts.hediff, hediffToParts.severity, hediffToParts.severity, hediffToParts.onlyIfNew);
+                                            pawn.AddHediffToPart(pawn.RaceProps.body.GetPartsWithDef(bodyPartDef).ToArray()[foundParts[bodyPartDef]], hediffToParts.hediff, hediffToParts.severity.RandomInRange, hediffToParts.severity.RandomInRange, hediffToParts.onlyIfNew);
                                             foundParts[bodyPartDef]++;
                                         }
                                 }
