@@ -138,8 +138,9 @@ namespace EBSGFramework
                 prefix: new HarmonyMethod(patchType, nameof(SkillFallPrefix)));
 
             // Vanilla code bug fixes
-            harmony.Patch(AccessTools.Method(typeof(Widgets), nameof(Widgets.DefIcon)),
-                prefix: new HarmonyMethod(patchType, nameof(DefIconPrefix)));
+            if (EBSG_Settings.defaultToRecipeIcon)
+                harmony.Patch(AccessTools.Method(typeof(Widgets), nameof(Widgets.DefIcon)),
+                    prefix: new HarmonyMethod(patchType, nameof(DefIconPrefix)));
 
             // Slavery Harmony Patches
             if (ModsConfig.IdeologyActive)
@@ -199,19 +200,18 @@ namespace EBSGFramework
                     postfix: new HarmonyMethod(patchType, nameof(LaunchProjectileProjectilePostfix)));
                 harmony.Patch(AccessTools.Method(typeof(Verb_MeleeAttackDamage), "DamageInfosToApply"),
                     postfix: new HarmonyMethod(patchType, nameof(DamageInfosToApplyPostfix)));
+                harmony.Patch(AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.CombinedDisabledWorkTags)),
+                    postfix: new HarmonyMethod(patchType, nameof(CombinedDisabledWorkTagsPostfix)));
             }
         }
 
         // Bug fixes
         public static bool DefIconPrefix(Rect rect, ref Def def, float scale = 1f, Material material = null)
         {
-            if (EBSG_Settings.defaultToRecipeIcon && !(def is BuildableDef))
+            if (def is not BuildableDef && def is RecipeDef { UIIconThing: not null, UIIcon: not null } recipe)
             {
-                if (def is RecipeDef recipe && recipe.UIIconThing != null && recipe.UIIcon != null)
-                {
-                    Widgets.DrawTextureFitted(rect, recipe.UIIcon, scale, material);
-                    return false;
-                }
+                Widgets.DrawTextureFitted(rect, recipe.UIIcon, scale, material);
+                return false;
             }
             return true;
         }
@@ -2190,6 +2190,14 @@ namespace EBSGFramework
                 }
                 __result = result.AsEnumerable();
             }
+        }
+
+        public static void CombinedDisabledWorkTagsPostfix(Pawn __instance, ref WorkTags __result)
+        {
+            if (Cache?.workEnablingGenes?.NullOrEmpty() == false && __instance.GetAllGenesOnListFromPawn(Cache.workEnablingGenes, out var works))
+                foreach (var extension in works.Select(g => g.GetModExtension<EBSGExtension>()))
+                    if (extension.enabledWorkTags != null) // Backup check to ensure no weird fuckery has happened
+                        __result &= extension.enabledWorkTags.Value;
         }
     }
 }

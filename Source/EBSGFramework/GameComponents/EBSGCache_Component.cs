@@ -52,6 +52,7 @@ namespace EBSGFramework
         public List<GeneDef> critDamageGenes = new List<GeneDef>();
         
         public List<GeneDef> suppressNonGeneticTraits = new List<GeneDef>();
+        public List<GeneDef> workEnablingGenes = new List<GeneDef>();
 
         public RestrictType GloballyRestrictedEquipment(Pawn pawn, Thing thing, out string source)
         {
@@ -371,6 +372,7 @@ namespace EBSGFramework
             ageBasedBodies = new List<GeneDef>();
 
             suppressNonGeneticTraits = new List<GeneDef>();
+            workEnablingGenes = new List<GeneDef>();
 
             dynamicResourceGenes = new List<GeneDef>();
             noEquipment = new List<GeneDef>();
@@ -411,10 +413,9 @@ namespace EBSGFramework
                 if (gene.geneClass == typeof(ResourceGene))
                     dynamicResourceGenes.Add(gene);
 
-                if (gene.HasModExtension<EBSGExtension>())
+                var extension = gene.GetModExtension<EBSGExtension>();
+                if (extension != null)
                 {
-                    var extension = gene.GetModExtension<EBSGExtension>();
-
                     if (extension.universalMoodFactor != 1)
                         moodMultiplyingGenes.Add(gene);
 
@@ -440,6 +441,9 @@ namespace EBSGFramework
                     
                     if (extension.suppressNonGeneticTraits)
                         suppressNonGeneticTraits.Add(gene);
+                    
+                    if (extension.enabledWorkTags != null)
+                        workEnablingGenes.Add(gene);
                 }
 
                 if (gene.HasModExtension<EquipRestrictExtension>())

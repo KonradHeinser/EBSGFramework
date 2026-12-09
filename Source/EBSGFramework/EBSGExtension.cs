@@ -39,6 +39,7 @@ namespace EBSGFramework
         public bool sameBioAndChrono = false;
         public bool chronicAgeRemoval = true;
         public bool suppressNonGeneticTraits = false;
+        public WorkTags? enabledWorkTags = null;
 
         public float maxAgeActive = -1f;
         public float removePastAge = -1f;
