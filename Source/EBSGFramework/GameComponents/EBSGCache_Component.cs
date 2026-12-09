@@ -48,6 +48,8 @@ namespace EBSGFramework
         public List<GeneDef> noEquipment = new List<GeneDef>();
         public List<GeneDef> noApparel = new List<GeneDef>();
         public List<GeneDef> noWeapon = new List<GeneDef>();
+
+        public List<GeneDef> critDamageGenes = new List<GeneDef>();
         
         public List<GeneDef> suppressNonGeneticTraits = new List<GeneDef>();
 
@@ -388,6 +390,8 @@ namespace EBSGFramework
             incomingDamageStatGenes = new List<GeneDef>();
             downedMemoryGenes = new List<GeneDef>();
 
+            critDamageGenes = new List<GeneDef>();
+
             propagateEvents = new Dictionary<GeneDef, HistoryEventDef>();
 
             if (EBSGDefOf.EBSG_Recorder?.geneEvents.NullOrEmpty() == false)
@@ -402,6 +406,8 @@ namespace EBSGFramework
                     idgGenes.Add(gene);
                 if (gene.HasModExtension<GRCExtension>())
                     grcGenes.Add(gene);
+                if (gene.HasModExtension<CritDamageExtension>())
+                    critDamageGenes.Add(gene);
                 if (gene.geneClass == typeof(ResourceGene))
                     dynamicResourceGenes.Add(gene);
 

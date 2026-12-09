@@ -8,6 +8,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace EBSGFramework
 {
@@ -65,6 +66,8 @@ namespace EBSGFramework
                 postfix: new HarmonyMethod(patchType, nameof(ButcherProductsPostfix)));
             harmony.Patch(AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt"),
                 postfix: new HarmonyMethod(patchType, nameof(RenderPawnAtPostfix)));
+            harmony.Patch(AccessTools.Method(typeof(Pawn), "PreApplyDamage"),
+                new HarmonyMethod(patchType, nameof(PreApplyDamagePrefix)));
             harmony.Patch(AccessTools.Method(typeof(ThingWithComps), "PreApplyDamage"),
                 postfix: new HarmonyMethod(patchType, nameof(PreApplyDamagePostfix)));
             harmony.Patch(AccessTools.Method(typeof(Verb), "CanHitTarget"),
@@ -1200,6 +1203,42 @@ namespace EBSGFramework
                 foreach (var shield in shields)
                     if (shield.TryGetComp<HediffComp_Shield>()?.Draw(drawLoc) == true)
                         break; // Only draws the first one it finds to avoid clutter
+        }
+
+        public static void PreApplyDamagePrefix(ref DamageInfo dinfo, Thing __instance)
+        {
+            if (dinfo.Def.isExplosive)
+                return;
+
+            bool ranged = dinfo.Weapon.IsRangedWeapon || dinfo.Def.isRanged;
+            bool melee = dinfo.WeaponBodyPartGroup != null || dinfo.Weapon == null || dinfo.Weapon.IsMeleeWeapon;
+
+            if (!ranged && !melee) return;
+            
+            if (Cache?.critDamageGenes?.NullOrEmpty() == false && dinfo.Instigator is Pawn p && p.GetAllGenesOnListFromPawn(Cache.critDamageGenes, out var crits))
+            {
+                var dmg = dinfo.Amount;
+                foreach (var c in crits.Select(g => g.GetModExtension<CritDamageExtension>()))
+                {
+                    if (ranged)
+                    {
+                        if (c.rangedChance?.Success(p, __instance) != false)
+                        {
+                            c.rangedSound.PlayOneShot(SoundInfo.InMap(__instance));
+                            dmg *= c.rangedFactor.RandomInRange;
+                        }
+                    }
+                    else if (c.meleeChance?.Success(p, __instance) != false)
+                    {
+                        c.meleeSound?.PlayOneShot(SoundInfo.InMap(__instance));
+                        dmg *= c.meleeFactor.RandomInRange;
+                    }
+
+                    if (dmg == 0)
+                        break;
+                }
+                dinfo.SetAmount(dmg);
+            }
         }
 
         public static void PreApplyDamagePostfix(ref DamageInfo dinfo, ref bool absorbed, Thing __instance)
