@@ -1207,12 +1207,14 @@ namespace EBSGFramework
 
         public static void PreApplyDamagePrefix(ref DamageInfo dinfo, Thing __instance)
         {
+            if (!__instance.Spawned || dinfo.Instigator == null)
+                return;
             if (dinfo.Def.isExplosive)
                 return;
 
-            bool ranged = dinfo.Weapon.IsRangedWeapon || dinfo.Def.isRanged;
-            bool melee = dinfo.WeaponBodyPartGroup != null || dinfo.Weapon == null || dinfo.Weapon.IsMeleeWeapon;
-
+            bool ranged = dinfo.Weapon?.IsRangedWeapon == true || dinfo.Def?.isRanged == true;
+            bool melee = dinfo.WeaponBodyPartGroup != null || dinfo.Weapon?.IsMeleeWeapon != false;
+            
             if (!ranged && !melee) return;
             
             if (Cache?.critDamageGenes?.NullOrEmpty() == false && dinfo.Instigator is Pawn p && p.GetAllGenesOnListFromPawn(Cache.critDamageGenes, out var crits))
