@@ -442,7 +442,7 @@ namespace EBSGFramework
                     if (extension.suppressNonGeneticTraits)
                         suppressNonGeneticTraits.Add(gene);
                     
-                    if (extension.enabledWorkTags != null)
+                    if (extension.enabledWorkTags != WorkTags.None)
                         workEnablingGenes.Add(gene);
                 }
 

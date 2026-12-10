@@ -2196,8 +2196,15 @@ namespace EBSGFramework
         {
             if (Cache?.workEnablingGenes?.NullOrEmpty() == false && __instance.GetAllGenesOnListFromPawn(Cache.workEnablingGenes, out var works))
                 foreach (var extension in works.Select(g => g.GetModExtension<EBSGExtension>()))
-                    if (extension.enabledWorkTags != null) // Backup check to ensure no weird fuckery has happened
-                        __result &= extension.enabledWorkTags.Value;
+                    __result &= ~extension.enabledWorkTags;
+            else if (__instance.HasAnyGenes())
+            {
+                var genes = __instance.genes.GenesListForReading.Where(g => g.def.HasModExtension<EBSGExtension>());
+                if (!genes.EnumerableNullOrEmpty())
+                    foreach (var extension in genes.Select(g => g.def.GetModExtension<EBSGExtension>()))
+                        if (extension.enabledWorkTags != WorkTags.None)
+                            __result &= ~extension.enabledWorkTags;
+            }
         }
     }
 }
