@@ -2194,9 +2194,12 @@ namespace EBSGFramework
 
         public static void CombinedDisabledWorkTagsPostfix(Pawn __instance, ref WorkTags __result)
         {
-            if (Cache?.workEnablingGenes?.NullOrEmpty() == false && __instance.GetAllGenesOnListFromPawn(Cache.workEnablingGenes, out var works))
-                foreach (var extension in works.Select(g => g.GetModExtension<EBSGExtension>()))
-                    __result &= ~extension.enabledWorkTags;
+            if (Cache?.workEnablingGenes?.NullOrEmpty() == false)
+            {
+                if (__instance.GetAllGenesOnListFromPawn(Cache.workEnablingGenes, out var works))
+                    foreach (var extension in works.Select(g => g.GetModExtension<EBSGExtension>()))
+                        __result &= ~extension.enabledWorkTags;
+            }
             else if (__instance.HasAnyGenes())
             {
                 var genes = __instance.genes.GenesListForReading.Where(g => g.def.HasModExtension<EBSGExtension>());
