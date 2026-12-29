@@ -940,6 +940,7 @@ namespace EBSGFramework
                     p.health.RemoveHediff(t);
                 else if (severity > 0)
                 {
+                    flag = true;
                     t.Severity += severity;
                     if (!bodyParts.NullOrEmpty())
                         bodyParts.Remove(t.Part?.def);
@@ -2181,7 +2182,7 @@ namespace EBSGFramework
 
         public static float StatOrOne(this Thing thing, StatDef statDef, StatRequirement statReq = StatRequirement.Always, int cacheDuration = 600)
         {
-            if (statDef == null) return 1;
+            if (statDef == null || thing == null) return 1;
             var value = thing.GetStatValue(statDef, true, cacheDuration);
             switch (statReq)
             {

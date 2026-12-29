@@ -9,7 +9,7 @@
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
-  <modVersion>1.2026.12.26</modVersion> <!--Version.Year.Month.Day-->
+  <modVersion>1.2026.12.29</modVersion> <!--Version.Year.Month.Day.SubVersion (If applicable)-->
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
