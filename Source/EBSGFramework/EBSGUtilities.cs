@@ -2686,9 +2686,9 @@ namespace EBSGFramework
             var flag2 = Find.Selector.IsSelected(corpse);
             if (corpse != null)
             {
-                flag = corpse.Spawned;
-                loc = corpse.Position;
-                map = corpse.Map;
+                flag = corpse.SpawnedOrAnyParentSpawned;
+                loc = corpse.PositionHeld;
+                map = corpse.MapHeld;
                 corpse.InnerPawn = null;
                 if (!corpse.Destroyed) 
                     corpse.Destroy();
@@ -2736,35 +2736,42 @@ namespace EBSGFramework
                 }
             }
 
-            if (pawn.Faction != null && pawn.Faction.IsPlayer)
+            if (pawn.Faction is { IsPlayer: true })
             {
                 pawn.workSettings?.EnableAndInitialize();
                 Find.StoryWatcher.watcherPopAdaptation.Notify_PawnEvent(pawn, PopAdaptationEvent.GainedColonist);
             }
+            
             if (pawn.RaceProps.IsMechanoid && MechRepairUtility.IsMissingWeapon(pawn))
                 MechRepairUtility.GenerateWeapon(pawn);
             
             if (flag)
             {
                 GenSpawn.Spawn(pawn, loc, map);
-                if (pawn.Faction != null && pawn.Faction != Faction.OfPlayer && pawn.HostileTo(Faction.OfPlayer))
+                Lord lord = pawn.GetLord();
+                if (lord != null) 
+                    lord?.Notify_PawnUndowned(pawn);
+                else if (pawn.Faction != null && pawn.Faction != Faction.OfPlayer && pawn.HostileTo(Faction.OfPlayer))
                     LordMaker.MakeNewLord(pawn.Faction, new LordJob_AssaultColony(pawn.Faction), pawn.Map, Gen.YieldSingle(pawn));
                 
                 if (pawn.apparel != null)
                 {
                     var wornApparel = pawn.apparel.WornApparel;
-                    foreach (var t in wornApparel)
-                        t.Notify_PawnResurrected(pawn);
+                    for (int i = 0; i < wornApparel.Count; i++) 
+                        wornApparel[i].Notify_PawnResurrected(pawn);
                 }
             }
             PawnDiedOrDownedThoughtsUtility.RemoveDiedThoughts(pawn);
             pawn.royalty?.Notify_Resurrected();
+            pawn.relations?.hidePawnRelations = false;
 
             if (pawn.guest != null && pawn.guest.IsInteractionEnabled(PrisonerInteractionModeDefOf.Execution))
                 pawn.guest.SetNoInteraction();
 
             if (flag2 && pawn != null)
                 Find.Selector.Select(pawn, false, false);
+            
+            pawn.Drawer.renderer.SetAllGraphicsDirty();
         }
 
         // EBSGAI Utilities

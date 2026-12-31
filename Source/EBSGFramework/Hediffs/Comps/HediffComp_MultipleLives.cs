@@ -22,7 +22,7 @@ namespace EBSGFramework
         
         private MultipleLives_Component multipleLives;
         
-        public MultipleLives_Component MultipleLives => multipleLives ?? (multipleLives = Current.Game.GetComponent<MultipleLives_Component>());
+        public MultipleLives_Component MultipleLives => multipleLives ??= Current.Game.GetComponent<MultipleLives_Component>();
 
         public override bool CompShouldRemove
         {
