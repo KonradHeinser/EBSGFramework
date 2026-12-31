@@ -26,6 +26,8 @@ namespace EBSGFramework
                 Pawn.health.RemoveHediff(parent);
                 if (Props.xenotypeName != null)
                     Pawn.genes.xenotypeName = Props.xenotypeName.TranslateOrFormat();
+                if (Props.xenotypeIcon != null)
+                    Pawn.genes.iconDef = Props.xenotypeIcon;
             }
         }
     }

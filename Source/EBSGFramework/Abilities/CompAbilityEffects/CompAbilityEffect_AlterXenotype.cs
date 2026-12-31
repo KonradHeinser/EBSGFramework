@@ -105,6 +105,8 @@ namespace EBSGFramework
             
             if (Props.xenotypeName != null)
                 pawn.genes.xenotypeName = Props.xenotypeName.TranslateOrFormat();
+            if (Props.xenotypeIcon != null)
+                pawn.genes.iconDef = Props.xenotypeIcon;
         }
     }
 }

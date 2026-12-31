@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace EBSGFramework
@@ -16,6 +17,8 @@ namespace EBSGFramework
         public bool setXenotype = true; // Clears old xeno genes and replaces them with the xenotype's
         
         public string xenotypeName;
+        
+        public XenotypeIconDef xenotypeIcon;
 
         public bool removeEndogenes = true;
 

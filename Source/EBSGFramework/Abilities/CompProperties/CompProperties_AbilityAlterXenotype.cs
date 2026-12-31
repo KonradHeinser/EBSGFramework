@@ -17,6 +17,8 @@ namespace EBSGFramework
         public bool setXenotype = true; // Clears old xeno genes and replaces them with the xenotype's genes
         
         public string xenotypeName;
+        
+        public XenotypeIconDef xenotypeIcon;
 
         public bool removeEndogenes = true;
 

@@ -1974,9 +1974,9 @@ namespace EBSGFramework
                 pawn.genes.SetXenotypeDirect(xenotype);
                 var isGermline = xenotype.inheritable;
                 var genesListForReading = new List<Gene>(removeEndogenes ? pawn.genes.GenesListForReading : pawn.genes.Xenogenes);
-                var genesListToRemove = new List<Gene>();
                 foreach (var t in xenotype.genes)
                 {
+                    var genesListToRemove = new List<Gene>();
                     if (!genesListForReading.NullOrEmpty())
                     {
                         genesListToRemove.AddRange(genesListForReading.Where(gene =>
