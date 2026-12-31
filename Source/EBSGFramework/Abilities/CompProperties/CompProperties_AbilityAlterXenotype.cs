@@ -15,6 +15,10 @@ namespace EBSGFramework
         public IntRange filthCount = new IntRange(4, 7);
 
         public bool setXenotype = true; // Clears old xeno genes and replaces them with the xenotype's genes
+        
+        public string xenotypeName;
+
+        public bool removeEndogenes = true;
 
         public bool sendMessage = true;
 

@@ -1950,33 +1950,36 @@ namespace EBSGFramework
             return removedAbilities;
         }
 
-        public static void AlterXenotype(this Pawn pawn, List<RandomXenotype> xenotypes, ThingDef filth, IntRange filthCount, bool setXenotype = true, bool sendMessage = true)
+        public static void AlterXenotype(this Pawn pawn, List<RandomXenotype> xenotypes, ThingDef filth, IntRange filthCount, bool setXenotype = true, bool sendMessage = true, string message = "EBSG_XenotypeApplied", bool removeEndogenes = true)
         {
-            pawn.AlterXenotype(xenotypes.RandomElementByWeight(arg => arg.weight).xenotype, filth, filthCount, setXenotype, sendMessage);
+            pawn.AlterXenotype(xenotypes.RandomElementByWeight(arg => arg.weight).xenotype, filth, filthCount, setXenotype, sendMessage, message, removeEndogenes);
         }
 
-        public static void AlterXenotype(this Pawn pawn, XenotypeDef xenotype, ThingDef filth, IntRange filthCount, bool setXenotype = true, bool sendMessage = true, string message = "EBSG_XenotypeApplied")
+        public static void AlterXenotype(this Pawn pawn, XenotypeDef xenotype, ThingDef filth, IntRange filthCount, bool setXenotype = true, bool sendMessage = true, string message = "EBSG_XenotypeApplied", bool removeEndogenes = true)
         {
             if (pawn?.genes == null || xenotype == null) return;
 
             if (setXenotype)
             {
-                var removeGenes = new List<Gene>(pawn.genes.Endogenes.Where((arg) => arg.def.endogeneCategory != EndogeneCategory.HairColor && arg.def.endogeneCategory != EndogeneCategory.Melanin));
-                foreach (var gene in removeGenes)
-                    pawn.genes.RemoveGene(gene);
+                if (removeEndogenes)
+                {
+                    var removeGenes = new List<Gene>(pawn.genes.Endogenes.Where(arg => arg.def.endogeneCategory != EndogeneCategory.HairColor && arg.def.endogeneCategory != EndogeneCategory.Melanin));
+                    foreach (var gene in removeGenes)
+                        pawn.genes.RemoveGene(gene);
+                }
                 pawn.genes.SetXenotype(xenotype);
             }
             else
             {
                 pawn.genes.SetXenotypeDirect(xenotype);
                 var isGermline = xenotype.inheritable;
-                var genesListForReading = new List<Gene>(pawn.genes.GenesListForReading);
+                var genesListForReading = new List<Gene>(removeEndogenes ? pawn.genes.GenesListForReading : pawn.genes.Xenogenes);
                 var genesListToRemove = new List<Gene>();
                 foreach (var t in xenotype.genes)
                 {
                     if (!genesListForReading.NullOrEmpty())
                     {
-                        genesListToRemove.AddRange(genesListForReading.Where(gene => 
+                        genesListToRemove.AddRange(genesListForReading.Where(gene =>
                             t.ConflictsWith(gene.def) || t.prerequisite?.ConflictsWith(gene.def) == true));
 
                         foreach (var gene in genesListToRemove)

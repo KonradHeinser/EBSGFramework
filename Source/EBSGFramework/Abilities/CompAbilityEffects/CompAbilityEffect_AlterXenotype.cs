@@ -30,16 +30,17 @@ namespace EBSGFramework
             Pawn caster = parent.pawn;
 
             if (!Props.useCasterXeno)
-                pawn.AlterXenotype(Props.xenotypes, Props.filth, Props.filthCount, Props.setXenotype, Props.sendMessage);
+                pawn.AlterXenotype(Props.xenotypes, Props.filth, Props.filthCount, Props.setXenotype, Props.sendMessage, removeEndogenes: Props.removeEndogenes);
             else
             {
                 if (!caster.genes.UniqueXenotype)
-                    pawn.AlterXenotype(caster.genes.Xenotype, Props.filth, Props.filthCount, Props.setXenotype, Props.sendMessage);
+                    pawn.AlterXenotype(caster.genes.Xenotype, Props.filth, Props.filthCount, Props.setXenotype, Props.sendMessage, removeEndogenes: Props.removeEndogenes);
                 else
                 {
                     if (Props.setXenotype)
                     {
-                        pawn.genes.Endogenes.RemoveWhere(arg => arg.def.endogeneCategory != EndogeneCategory.HairColor && arg.def.endogeneCategory != EndogeneCategory.Melanin);
+                        if (Props.removeEndogenes)
+                            pawn.genes.Endogenes.RemoveWhere(arg => arg.def.endogeneCategory != EndogeneCategory.HairColor && arg.def.endogeneCategory != EndogeneCategory.Melanin);
                         pawn.genes.ClearXenogenes();
                         if (!caster.genes.Endogenes.NullOrEmpty())
                             foreach (Gene gene in caster.genes.Endogenes)
@@ -55,7 +56,7 @@ namespace EBSGFramework
                         List<Gene> genesListForReading = new List<Gene>(pawn.genes.GenesListForReading);
                         List<Gene> genesListToRemove = new List<Gene>();
 
-                        if (!caster.genes.Endogenes.NullOrEmpty())
+                        if (Props.removeEndogenes && !caster.genes.Endogenes.NullOrEmpty())
                             foreach (Gene gene in caster.genes.Endogenes)
                             {
                                 if (!genesListForReading.NullOrEmpty())
@@ -101,6 +102,9 @@ namespace EBSGFramework
                     pawn.Drawer.renderer.SetAllGraphicsDirty();
                 }
             }
+            
+            if (Props.xenotypeName != null)
+                pawn.genes.xenotypeName = Props.xenotypeName.TranslateOrFormat();
         }
     }
 }

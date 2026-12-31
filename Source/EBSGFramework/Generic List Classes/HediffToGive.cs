@@ -30,5 +30,7 @@ namespace EBSGFramework
         public float chance = 1f;
 
         public SuccessChance successChance;
+        
+        public FloatRange validSeverity = FloatRange.Zero;
     }
 }

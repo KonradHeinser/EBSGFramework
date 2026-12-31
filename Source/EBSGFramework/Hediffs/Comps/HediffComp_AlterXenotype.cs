@@ -22,8 +22,10 @@ namespace EBSGFramework
         {
             if (Props.severities.ValidValue(parent.Severity))
             {
-                Pawn.AlterXenotype(Props.xenotypes, Props.filth, Props.filthCount, Props.setXenotype, Props.sendMessage);
+                Pawn.AlterXenotype(Props.xenotypes, Props.filth, Props.filthCount, Props.setXenotype, Props.sendMessage, removeEndogenes: Props.removeEndogenes);
                 Pawn.health.RemoveHediff(parent);
+                if (Props.xenotypeName != null)
+                    Pawn.genes.xenotypeName = Props.xenotypeName.TranslateOrFormat();
             }
         }
     }
