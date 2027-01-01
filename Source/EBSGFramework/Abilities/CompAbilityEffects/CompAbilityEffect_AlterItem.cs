@@ -91,13 +91,16 @@ namespace EBSGFramework
             base.Apply(target, dest);
             
             var t = target.Thing;
-            if (t == null || t is Pawn)
+            if (t is null or Pawn)
+                return;
+
+            if (Props.successChance?.Success(parent.pawn, target.Thing) != false)
                 return;
 
             t.HitPoints = Mathf.Clamp(t.HitPoints + Props.hpRestore + Mathf.CeilToInt(Props.maxHPPercentRestore * t.MaxHitPoints), 0, t.MaxHitPoints);
             if (Props.uncode && t.TryGetComp<CompBiocodable>(out var code) && code.Biocoded)
                 code.UnCode();
-            if (Props.untaint && t is Apparel apparel && apparel.WornByCorpse)
+            if (Props.untaint && t is Apparel { WornByCorpse: true } apparel)
                 apparel.WornByCorpse = false;
 
             if (t.TryGetComp<CompQuality>(out var compQuality))
@@ -186,6 +189,11 @@ namespace EBSGFramework
                     }
                 }
             }
+        }
+        
+        public override string ExtraLabelMouseAttachment(LocalTargetInfo target)
+        {
+            return Props.successChance?.ExtraLabelMouseAttachment(parent.pawn, target);
         }
     }
 }

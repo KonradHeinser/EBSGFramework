@@ -37,6 +37,8 @@ namespace EBSGFramework
         public bool requireStuffing = false;
 
         public bool requireFinished = true;
+
+        public SuccessChance successChance;
         
         public CompProperties_AbilityAlterItem()
         {
